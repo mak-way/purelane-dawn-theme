@@ -1,0 +1,185 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'purelane-reviews.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane-motion.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .pl-reviews-section {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .pl-marquee {
+    --pl-marquee-duration: {{ section.settings.scroll_speed }}s;
+  }
+{%- endstyle -%}
+
+<section
+  class="pl-section pl-reviews-section color-{{ section.settings.color_scheme }} gradient"
+  id="shopify-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="purelane-reviews"
+>
+  <div class="pl-wrap">
+    <div class="pl-reviews-head pl-rv">
+      {%- if section.settings.kicker != blank -%}
+        <span class="pl-kicker">{{ section.settings.kicker }}</span>
+      {%- endif -%}
+      <div class="pl-reviews-agg">
+        {%- if section.settings.aggregate_rating != blank -%}
+          <span class="pl-reviews-stars" aria-hidden="true">
+            {% render 'icon-purelane', icon: 'star', size: '1.6rem' %}
+            {% render 'icon-purelane', icon: 'star', size: '1.6rem' %}
+            {% render 'icon-purelane', icon: 'star', size: '1.6rem' %}
+            {% render 'icon-purelane', icon: 'star', size: '1.6rem' %}
+            {% render 'icon-purelane', icon: 'star', size: '1.6rem' %}
+          </span>
+          <span>
+            <b>{{ section.settings.aggregate_rating }}</b>
+            {{ section.settings.aggregate_label }}
+          </span>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="pl-marquee pl-rv" aria-roledescription="carousel" aria-label="{{ section.settings.kicker | default: 'Customer reviews' | escape }}">
+      <button
+        type="button"
+        class="pl-marquee-toggle"
+        data-pl-marquee-toggle
+        aria-pressed="false"
+      >
+        <span data-pl-marquee-toggle-label>{{ 'Pause scrolling' }}</span>
+      </button>
+      <div class="pl-marquee__track" data-pl-marquee-track>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'review' -%}
+            {%- assign review = block.settings.review -%}
+            <article class="pl-glass pl-review-card" {{ block.shopify_attributes }}>
+              {%- if review.rating.value != blank -%}
+                <div class="pl-review-stars" aria-label="Rated {{ review.rating.value }} out of 5">
+                  {%- assign rating_int = review.rating.value | round -%}
+                  {%- for i in (1..5) -%}
+                    {%- if i <= rating_int -%}
+                      {% render 'icon-purelane', icon: 'star', size: '1.5rem' %}
+                    {%- else -%}
+                      {% render 'icon-purelane', icon: 'star-outline', size: '1.5rem' %}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+              {%- if review.title.value != blank -%}
+                <h3>{{ review.title.value }}</h3>
+              {%- endif -%}
+              {%- if review.quote.value != blank -%}
+                <p>{{ review.quote.value }}</p>
+              {%- endif -%}
+              <div class="pl-review-who">
+                {% render 'icon-purelane', icon: 'check', size: '1.4rem' %}
+                <b>{{ review.author.value }}</b>
+                {%- if review.context.value != blank -%}
+                  <span>· {{ review.context.value }}</span>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Purelane: Reviews",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "That's what they said"
+    },
+    {
+      "type": "text",
+      "id": "aggregate_rating",
+      "label": "Aggregate rating",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "aggregate_label",
+      "label": "Aggregate label",
+      "default": "from 8,000+ reviews"
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "label": "Marquee scroll speed",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "s",
+      "default": 42,
+      "info": "Higher = slower. Ignored when the visitor prefers reduced motion."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "metaobject",
+          "id": "review",
+          "label": "Review",
+          "metaobject_type": "purelane_review"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "Purelane: Reviews",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" }
+      ]
+    }
+  ]
+}
+{% endschema %}

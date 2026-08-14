@@ -1,0 +1,19 @@
+{
+  "type": "purelane_combo",
+  "name": "Combo",
+  "description": "A pre-built product combo shown in the Best Selling Combos section. Reusable on other pages via the same metaobject entry.",
+  "fieldDefinitions": [
+    { "key": "title", "name": "Title", "type": "single_line_text_field", "required": true },
+    { "key": "description", "name": "Description", "type": "multi_line_text_field", "required": false },
+    { "key": "products", "name": "Products", "type": "list.product_reference", "required": true, "validations": { "min": 1, "max": 5 } },
+    { "key": "price", "name": "Price", "type": "money", "required": true },
+    { "key": "compare_at_price", "name": "Compare-at price", "type": "money", "required": false },
+    { "key": "savings_label", "name": "Savings label", "type": "single_line_text_field", "required": false, "example": "Save 30%" },
+    { "key": "badge", "name": "Badge", "type": "single_line_text_field", "required": false, "example": "Bestseller" },
+    { "key": "fine_print", "name": "Fine print", "type": "single_line_text_field", "required": false, "example": "Ships in 24 hours" },
+    { "key": "link", "name": "Link", "type": "url", "required": false }
+  ],
+  "capabilities": {
+    "publishable": true
+  }
+}

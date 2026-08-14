@@ -1,0 +1,213 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'purelane-product-grid.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane-motion.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .pl-product-grid-section {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .pl-grid {
+    --pl-cols-mobile: {{ section.settings.columns_mobile }};
+    --pl-cols-tablet: {{ section.settings.columns_tablet }};
+    --pl-cols-desktop: {{ section.settings.columns_desktop }};
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign collection = section.settings.collection
+  assign products_to_show = section.settings.products_to_show
+
+  if collection == blank
+    assign display_products = collection.all_products_count
+    assign use_placeholders = true
+  else
+    assign display_products = collection.products | slice: 0, products_to_show
+  endif
+-%}
+
+<section
+  class="pl-section pl-product-grid-section color-{{ section.settings.color_scheme }} gradient"
+  id="shopify-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="purelane-product-grid"
+>
+  <div class="pl-wrap">
+    <div class="pl-product-grid-head pl-rv">
+      {%- if section.settings.kicker != blank -%}
+        <span class="pl-kicker">{{ section.settings.kicker }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pl-heading pl-h2">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.view_all_label != blank and collection != blank -%}
+        <a href="{{ collection.url }}" class="pl-btn button button--secondary pl-product-grid-viewall">
+          {{ section.settings.view_all_label }}
+          {% render 'icon-purelane', icon: 'arrow-right', size: '1.4rem' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul
+      class="pl-grid pl-product-grid-list pl-rv"
+      role="list"
+      aria-label="{{ section.settings.heading | strip_html | default: 'Products' }}"
+    >
+      {%- if use_placeholders -%}
+        {%- for i in (1..8) -%}
+          <li class="pl-product-grid-item">
+            {% render 'card-product',
+              show_vendor: false,
+              show_rating: section.settings.show_rating,
+              media_aspect_ratio: 'square',
+              lazy_load: true,
+              section_id: section.id
+            %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for product in display_products -%}
+          <li class="pl-product-grid-item">
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'square',
+              show_vendor: false,
+              show_rating: section.settings.show_rating,
+              lazy_load: true,
+              quick_add: section.settings.enable_quick_add,
+              section_id: section.id
+            %}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    {%- if collection.products.size == 0 and use_placeholders == false -%}
+      <p class="pl-product-grid-empty">{{ 'sections.collection_template.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane: Product grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Loved by 30,000 homes</p>"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Products pull dynamically from this collection. Leave blank to show placeholders while building."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "\"View all\" button label",
+      "default": "View all"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show product rating",
+      "info": "Requires a product rating app or metafield that populates reviews.rating.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "label": "Enable quick add",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns on tablet",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane: Product grid"
+    }
+  ]
+}
+{% endschema %}

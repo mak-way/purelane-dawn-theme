@@ -1,0 +1,198 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'purelane-combos.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane-motion.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .pl-combos-section {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<section
+  class="pl-section pl-combos-section color-{{ section.settings.color_scheme }} gradient"
+  id="shopify-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="purelane-combos"
+>
+  <div class="pl-wrap">
+    <div class="pl-combos-head pl-rv">
+      {%- if section.settings.kicker != blank -%}
+        <span class="pl-kicker">{{ section.settings.kicker }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pl-heading pl-h2">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="pl-combos-rail-wrap">
+        <div
+          class="pl-rail pl-combos-rail pl-rv"
+          data-pl-rail
+          role="list"
+          aria-label="{{ section.settings.heading | strip_html | default: 'Best selling combos' }}"
+          tabindex="0"
+        >
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'combo' -%}
+              {%- assign combo = block.settings.combo -%}
+              <article class="pl-glass pl-combo" role="listitem" {{ block.shopify_attributes }}>
+                <div class="pl-combo-tray">
+                  {%- if combo.savings_label.value != blank -%}
+                    <span class="pl-combo-save">{{ combo.savings_label.value }}</span>
+                  {%- endif -%}
+                  {%- if combo.badge.value != blank -%}
+                    <span class="pl-combo-flag">{{ combo.badge.value }}</span>
+                  {%- endif -%}
+
+                  <div class="pl-combo-stack">
+                    {%- for product in combo.products.value -%}
+                      {%- if forloop.index > 1 -%}<span class="pl-combo-plus" aria-hidden="true">+</span>{%- endif -%}
+                      <span class="pl-combo-item">
+                        {%- if product.featured_image -%}
+                          {{
+                            product.featured_image
+                            | image_url: width: 200
+                            | image_tag: loading: 'lazy', sizes: '100px', widths: '100, 150, 200', alt: product.title
+                          }}
+                        {%- endif -%}
+                        <span>{{ product.title }}</span>
+                      </span>
+                    {%- endfor -%}
+                  </div>
+                </div>
+
+                <div class="pl-combo-body">
+                  <h3>{{ combo.title.value }}</h3>
+                  {%- if combo.products.value.size > 0 -%}
+                    <div class="pl-combo-count">{{ combo.products.value.size }} products</div>
+                  {%- endif -%}
+                  {%- if combo.description.value != blank -%}
+                    <p class="pl-combo-desc">{{ combo.description.value }}</p>
+                  {%- endif -%}
+
+                  <div class="pl-combo-price">
+                    {%- if combo.price.value != blank -%}
+                      <strong>{{ combo.price.value | money }}</strong>
+                    {%- endif -%}
+                    {%- if combo.compare_at_price.value != blank -%}
+                      <s>{{ combo.compare_at_price.value | money }}</s>
+                    {%- endif -%}
+                    {%- if combo.savings_label.value != blank -%}
+                      <em>{{ combo.savings_label.value }}</em>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if combo.fine_print.value != blank -%}
+                    <p class="pl-combo-fine">{{ combo.fine_print.value }}</p>
+                  {%- endif -%}
+
+                  <a
+                    href="{{ combo.link.value | default: '#' }}"
+                    class="pl-btn button{% if combo.badge.value != blank %} button--primary{% else %} button--secondary{% endif %} pl-combo-btn"
+                  >
+                    {{ section.settings.button_label | default: 'Shop bundle' }}
+                    {% render 'icon-purelane', icon: 'arrow-right', size: '1.4rem' %}
+                  </a>
+                </div>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="pl-combos-controls">
+        <button type="button" class="pl-btn button button--secondary" data-pl-rail-prev aria-label="Show previous combos">
+          {% render 'icon-purelane', icon: 'arrow-right', size: '1.4rem' %}
+        </button>
+        <button type="button" class="pl-btn button button--secondary" data-pl-rail-next aria-label="Show next combos">
+          {% render 'icon-purelane', icon: 'arrow-right', size: '1.4rem' %}
+        </button>
+      </div>
+    {%- else -%}
+      <p class="pl-combos-empty">
+        {{ 'Add a combo block and pick a Combo metaobject entry to get started.' }}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane: Combos",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Combos"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Best selling combos</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop bundle"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "combo",
+      "name": "Combo",
+      "settings": [
+        {
+          "type": "metaobject",
+          "id": "combo",
+          "label": "Combo",
+          "metaobject_type": "purelane_combo"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Purelane: Combos",
+      "blocks": [{ "type": "combo" }, { "type": "combo" }, { "type": "combo" }]
+    }
+  ]
+}
+{% endschema %}

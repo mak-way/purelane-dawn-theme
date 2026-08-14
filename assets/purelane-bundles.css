@@ -1,0 +1,213 @@
+.pl-bundles-head,
+.pl-bundles-categories-head,
+.pl-bundles-tiers-head {
+  text-align: center;
+  margin: 0 0 2rem;
+}
+.pl-bundles-head:not(:first-child),
+.pl-bundles-categories-head,
+.pl-bundles-tiers-head {
+  margin-top: 4.4rem;
+}
+.pl-bundles-head .pl-h2,
+.pl-bundles-categories-head .pl-h3,
+.pl-bundles-tiers-head .pl-h3 {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  margin: 0.4rem 0 0;
+}
+
+/* ---------- benefits ---------- */
+.pl-bundles-benefits {
+  display: grid;
+  gap: 2rem 1.6rem;
+  grid-template-columns: repeat(2, 1fr);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+@media screen and (min-width: 880px) {
+  .pl-bundles-benefits {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.pl-bundles-benefit {
+  text-align: center;
+}
+.pl-bundles-benefit-icon {
+  width: 5.6rem;
+  height: 5.6rem;
+  margin: 0 auto 1.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--color-foreground), 0.06);
+}
+.pl-bundles-benefit h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.6rem;
+}
+.pl-bundles-benefit p {
+  font-size: 1.25rem;
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* ---------- categories ---------- */
+.pl-bundles-categories {
+  text-decoration: none;
+}
+.pl-bundles-cat {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pl-bundles-cat:hover {
+  transform: translateY(-5px);
+}
+.pl-bundles-cat-photo {
+  height: 19.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.pl-bundles-cat-photo img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.pl-bundles-cat-txt {
+  padding: 1.4rem 1.6rem 1.8rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.1);
+}
+.pl-bundles-cat-h {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.4rem;
+}
+.pl-bundles-cat-p {
+  display: block;
+  font-size: 1.2rem;
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-bundles-cat {
+    transition: none;
+  }
+  .pl-bundles-cat:hover {
+    transform: none;
+  }
+}
+
+/* ---------- pricing tiers ---------- */
+.pl-bundles-tiers {
+  display: grid;
+  gap: 1.8rem;
+  grid-template-columns: 1fr;
+}
+@media screen and (min-width: 750px) {
+  .pl-bundles-tiers {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+}
+
+.pl-bundles-tier {
+  position: relative;
+  padding: 2.2rem 2rem 2.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.pl-bundles-tier--featured {
+  border: 1px solid rgba(var(--color-foreground), 0.3);
+  transform: scale(1.02);
+}
+.pl-bundles-tier-tag {
+  display: inline-block;
+  align-self: center;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(var(--color-foreground), 0.08);
+  margin-bottom: 1.4rem;
+}
+.pl-bundles-tier-pix {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 8rem;
+  margin-bottom: 1.4rem;
+}
+.pl-bundles-tier-pix img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.pl-bundles-tier-qty {
+  font-size: 4.4rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+.pl-bundles-tier-qty small {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin-top: 0.4rem;
+}
+.pl-bundles-tier-price {
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+.pl-bundles-tier-price s {
+  font-size: 1.4rem;
+  opacity: 0.5;
+  margin-left: 0.6rem;
+}
+.pl-bundles-tier-note {
+  font-size: 1.2rem;
+  opacity: 0.6;
+  margin: 0.4rem 0 1.6rem;
+}
+.pl-bundles-tier-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.8rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1;
+}
+.pl-bundles-tier-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.25rem;
+  opacity: 0.85;
+}
+.pl-bundles-tier-features svg {
+  flex: 0 0 auto;
+  opacity: 0.7;
+}
+.pl-bundles-tier-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: auto;
+}

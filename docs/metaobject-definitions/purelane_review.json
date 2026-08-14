@@ -1,0 +1,16 @@
+{
+  "type": "purelane_review",
+  "name": "Review",
+  "description": "A single customer review shown in the Reviews marquee. Reusable on product pages or a dedicated reviews page.",
+  "fieldDefinitions": [
+    { "key": "author", "name": "Author", "type": "single_line_text_field", "required": true },
+    { "key": "context", "name": "Context", "type": "single_line_text_field", "required": false, "example": "Verified buyer, Mumbai" },
+    { "key": "rating", "name": "Rating", "type": "number_decimal", "required": true, "validations": { "min": 1, "max": 5 } },
+    { "key": "title", "name": "Title", "type": "single_line_text_field", "required": false },
+    { "key": "quote", "name": "Quote", "type": "multi_line_text_field", "required": true },
+    { "key": "product", "name": "Product", "type": "product_reference", "required": false }
+  ],
+  "capabilities": {
+    "publishable": true
+  }
+}

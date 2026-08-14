@@ -1,0 +1,299 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'purelane-bundles.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane-motion.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .pl-bundles-section {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign benefit_blocks = section.blocks | where: 'type', 'benefit'
+  assign category_blocks = section.blocks | where: 'type', 'category'
+  assign tier_blocks = section.blocks | where: 'type', 'tier'
+-%}
+
+<section
+  class="pl-section pl-bundles-section color-{{ section.settings.color_scheme }} gradient"
+  id="shopify-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="purelane-bundles"
+>
+  <div class="pl-wrap">
+
+    {%- if section.settings.heading != blank -%}
+      <div class="pl-bundles-head pl-rv">
+        {%- if section.settings.kicker != blank -%}
+          <span class="pl-kicker">{{ section.settings.kicker }}</span>
+        {%- endif -%}
+        <h2 class="pl-heading pl-h2">{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
+
+    {%- if benefit_blocks.size > 0 -%}
+      <ul class="pl-bundles-benefits pl-rv" role="list">
+        {%- for block in benefit_blocks -%}
+          <li class="pl-bundles-benefit" {{ block.shopify_attributes }}>
+            <span class="pl-bundles-benefit-icon">
+              {% render 'icon-purelane', icon: block.settings.icon, size: '2.5rem' %}
+            </span>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if category_blocks.size > 0 -%}
+      <div class="pl-bundles-categories-head pl-rv">
+        {%- if section.settings.categories_kicker != blank -%}
+          <span class="pl-kicker">{{ section.settings.categories_kicker }}</span>
+        {%- endif -%}
+        {%- if section.settings.categories_heading != blank -%}
+          <h2 class="pl-heading pl-h3">{{ section.settings.categories_heading }}</h2>
+        {%- endif -%}
+      </div>
+      <div class="pl-grid pl-bundles-categories pl-rv" style="--pl-cols-mobile:2;--pl-cols-tablet:2;--pl-cols-desktop:4;">
+        {%- for block in category_blocks -%}
+          {%- assign cat = block.settings.category -%}
+          <a
+            href="{{ cat.link.value | default: '#' }}"
+            class="pl-glass pl-bundles-cat"
+            {{ block.shopify_attributes }}
+          >
+            <span class="pl-bundles-cat-photo">
+              {%- if cat.image.value -%}
+                {{ cat.image.value | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 25vw, 45vw', widths: '200, 300, 400', alt: cat.title.value }}
+              {%- endif -%}
+            </span>
+            <span class="pl-bundles-cat-txt">
+              <span class="pl-bundles-cat-h">{{ cat.title.value }}</span>
+              <span class="pl-bundles-cat-p">{{ cat.description.value }}</span>
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if tier_blocks.size > 0 -%}
+      <div class="pl-bundles-tiers-head pl-rv">
+        {%- if section.settings.tiers_kicker != blank -%}
+          <span class="pl-kicker">{{ section.settings.tiers_kicker }}</span>
+        {%- endif -%}
+        {%- if section.settings.tiers_heading != blank -%}
+          <h2 class="pl-heading pl-h3">{{ section.settings.tiers_heading }}</h2>
+        {%- endif -%}
+      </div>
+      <div class="pl-bundles-tiers pl-rv" id="bundles">
+        {%- for block in tier_blocks -%}
+          <article
+            class="pl-glass pl-bundles-tier{% if block.settings.featured %} pl-bundles-tier--featured{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.tag != blank -%}
+              <span class="pl-bundles-tier-tag">{{ block.settings.tag }}</span>
+            {%- endif -%}
+
+            {%- if block.settings.products.size > 0 -%}
+              <div class="pl-bundles-tier-pix" aria-hidden="true">
+                {%- for product in block.settings.products -%}
+                  {%- if product.featured_image -%}
+                    {{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 120, 160' }}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            <div class="pl-bundles-tier-qty">
+              {{ block.settings.quantity }}<small>{{ block.settings.quantity_label | default: 'Products' }}</small>
+            </div>
+            <div class="pl-bundles-tier-price">
+              {{ block.settings.price }}
+              {%- if block.settings.compare_at_price != blank -%}<s>{{ block.settings.compare_at_price }}</s>{%- endif -%}
+            </div>
+            {%- if block.settings.price_note != blank -%}
+              <p class="pl-bundles-tier-note">{{ block.settings.price_note }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.features != blank -%}
+              {%- assign feature_lines = block.settings.features | newline_to_br | strip_newlines | split: '<br />' -%}
+              <ul class="pl-bundles-tier-features">
+                {%- for line in feature_lines -%}
+                  {%- if line != blank -%}
+                    <li>{% render 'icon-purelane', icon: 'check', size: '1.6rem' %}{{ line }}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+            <a
+              href="{{ block.settings.button_link | default: '#' }}"
+              class="pl-btn button{% if block.settings.featured %} button--primary{% else %} button--secondary{% endif %} pl-bundles-tier-btn"
+            >
+              {{ block.settings.button_label | default: 'Build this box' }}
+              {%- if block.settings.featured %}{% render 'icon-purelane', icon: 'arrow-right', size: '1.4rem' %}{% endif -%}
+            </a>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane: Bundles",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Benefits kicker",
+      "default": "The smarter way to shop"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Benefits heading",
+      "default": "<p>Why bundles beat buying single</p>"
+    },
+    {
+      "type": "text",
+      "id": "categories_kicker",
+      "label": "Categories kicker",
+      "default": "Bundle categories"
+    },
+    {
+      "type": "richtext",
+      "id": "categories_heading",
+      "label": "Categories heading",
+      "default": "<p>Find the right bundle for you</p>"
+    },
+    {
+      "type": "text",
+      "id": "tiers_kicker",
+      "label": "Pricing tiers kicker",
+      "default": "Build your own bundle"
+    },
+    {
+      "type": "richtext",
+      "id": "tiers_heading",
+      "label": "Pricing tiers heading",
+      "default": "<p>Pick a bundle size</p>"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "tag", "label": "Tag" },
+            { "value": "check", "label": "Check" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" }
+          ],
+          "default": "sparkle"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Save up to 45%" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Versus buying the same products separately" }
+      ]
+    },
+    {
+      "type": "category",
+      "name": "Bundle category",
+      "settings": [
+        {
+          "type": "metaobject",
+          "id": "category",
+          "label": "Category",
+          "metaobject_type": "purelane_bundle_category"
+        }
+      ]
+    },
+    {
+      "type": "tier",
+      "name": "Pricing tier",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Most popular" },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products shown",
+          "limit": 5
+        },
+        { "type": "text", "id": "quantity", "label": "Quantity number", "default": "3" },
+        { "type": "text", "id": "quantity_label", "label": "Quantity label", "default": "Products" },
+        { "type": "text", "id": "price", "label": "Price (formatted)", "default": "₹499" },
+        { "type": "text", "id": "compare_at_price", "label": "Compare-at price (formatted)", "default": "₹897" },
+        { "type": "text", "id": "price_note", "label": "Price note", "default": "Flat ₹166 per product" },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Feature list",
+          "info": "One feature per line.",
+          "default": "Pick any three products\nCovers kitchen and laundry\nFree shipping across India"
+        },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Build this box" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "checkbox", "id": "featured", "label": "Highlight as featured tier", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Purelane: Bundles",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "sparkle", "title": "Save up to 45%", "text": "Versus buying the same products separately" } },
+        { "type": "benefit", "settings": { "icon": "tag", "title": "One flat price", "text": "No calculators, no comparing carts" } },
+        { "type": "benefit", "settings": { "icon": "check", "title": "Curated by experts", "text": "Products picked to work well together" } },
+        { "type": "benefit", "settings": { "icon": "truck", "title": "Free shipping always", "text": "Included on every bundle, all India" } },
+        { "type": "tier", "settings": { "tag": "Starter", "quantity": "2", "price": "₹349", "compare_at_price": "₹598", "featured": false } },
+        { "type": "tier", "settings": { "tag": "Most popular", "quantity": "3", "price": "₹499", "compare_at_price": "₹897", "featured": true } },
+        { "type": "tier", "settings": { "tag": "Whole home", "quantity": "5", "price": "₹799", "compare_at_price": "₹1495", "featured": false } }
+      ]
+    }
+  ]
+}
+{% endschema %}

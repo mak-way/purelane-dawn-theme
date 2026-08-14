@@ -1,0 +1,62 @@
+.pl-product-grid-section {
+  overflow: hidden;
+}
+
+.pl-product-grid-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 2.4rem;
+}
+
+.pl-product-grid-head .pl-h2 {
+  font-size: clamp(2.6rem, 4.6vw, 3.8rem);
+  margin: 0.4rem 0 0;
+  flex: 1 1 100%;
+}
+
+.pl-product-grid-viewall {
+  margin-left: auto;
+}
+
+.pl-product-grid-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pl-product-grid-item {
+  min-width: 0;
+}
+
+/* Lightweight glass frame around Dawn's native card, so the section reads
+   consistently with the rest of the Purelane homepage without touching
+   Dawn's own card markup or overriding its accessibility behavior. */
+.pl-product-grid-item .card-wrapper {
+  border-radius: 1.6rem;
+  overflow: hidden;
+  background: rgba(var(--color-background), 0.5);
+  border: 1px solid rgba(var(--color-foreground), 0.08);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pl-product-grid-item .card-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-product-grid-item .card-wrapper {
+    transition: none;
+  }
+  .pl-product-grid-item .card-wrapper:hover {
+    transform: none;
+  }
+}
+
+.pl-product-grid-empty {
+  text-align: center;
+  opacity: 0.7;
+  padding: 4rem 0;
+}

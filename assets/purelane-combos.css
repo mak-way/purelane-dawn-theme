@@ -1,0 +1,179 @@
+.pl-combos-head {
+  margin-bottom: 2rem;
+}
+.pl-combos-head .pl-h2 {
+  font-size: clamp(2.6rem, 4.6vw, 3.8rem);
+  margin: 0.4rem 0 0;
+}
+
+.pl-combos-rail-wrap {
+  margin: 0 -1.5rem;
+  padding: 0 1.5rem;
+}
+
+.pl-combos-rail {
+  padding-bottom: 0.6rem;
+}
+.pl-combos-rail:focus-visible {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 4px;
+}
+
+.pl-combo {
+  width: 27rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.pl-combo-tray {
+  padding: 2rem 1.8rem 1.6rem;
+  position: relative;
+}
+
+.pl-combo-save {
+  display: inline-flex;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(var(--color-foreground), 0.08);
+  margin-bottom: 1.3rem;
+}
+
+.pl-combo-flag {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+}
+
+.pl-combo-stack {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+.pl-combo-item {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+.pl-combo-item img {
+  height: 6.6rem;
+  width: auto;
+  margin: 0 auto 0.8rem;
+  object-fit: contain;
+}
+.pl-combo-item span {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.32;
+  opacity: 0.75;
+  font-weight: 600;
+}
+.pl-combo-plus {
+  flex: 0 0 0.9rem;
+  font-weight: 800;
+  font-size: 1.2rem;
+  padding-bottom: 3rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.pl-combo-body {
+  padding: 1.5rem 1.6rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.pl-combo-body h3 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  margin: 0;
+}
+.pl-combo-count {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin-top: 0.6rem;
+}
+.pl-combo-desc {
+  font-size: 1.3rem;
+  line-height: 1.55;
+  opacity: 0.85;
+  margin: 1.1rem 0 1.4rem;
+  flex: 1;
+}
+.pl-combo-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+.pl-combo-price strong {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.pl-combo-price s {
+  font-size: 1.3rem;
+  opacity: 0.5;
+}
+.pl-combo-price em {
+  font-style: normal;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(var(--color-foreground), 0.08);
+}
+.pl-combo-fine {
+  font-size: 1.04rem;
+  opacity: 0.55;
+  margin-bottom: 1.4rem;
+}
+.pl-combo-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.pl-combos-controls {
+  display: none;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+.pl-combos-controls button svg {
+  transform: none;
+}
+.pl-combos-controls button:first-child svg {
+  transform: rotate(180deg);
+}
+
+@media screen and (min-width: 750px) {
+  .pl-combos-controls {
+    display: flex;
+  }
+}
+
+.pl-combos-empty {
+  opacity: 0.65;
+  text-align: center;
+  padding: 3rem 0;
+}

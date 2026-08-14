@@ -1,0 +1,14 @@
+{
+  "type": "purelane_bundle_category",
+  "name": "Bundle category",
+  "description": "A category tile shown in the Bundles section (e.g. Kitchen, Laundry, Bathroom). Reusable in navigation or landing pages.",
+  "fieldDefinitions": [
+    { "key": "title", "name": "Title", "type": "single_line_text_field", "required": true },
+    { "key": "description", "name": "Description", "type": "single_line_text_field", "required": false },
+    { "key": "image", "name": "Image", "type": "file_reference", "required": true },
+    { "key": "link", "name": "Link", "type": "url", "required": false }
+  ],
+  "capabilities": {
+    "publishable": true
+  }
+}

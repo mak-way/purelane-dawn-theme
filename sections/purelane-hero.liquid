@@ -1,0 +1,285 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'purelane-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane-motion.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign heading = section.settings.heading
+  assign subheading = section.settings.subheading
+  assign bg_image = section.settings.background_image
+  assign bg_image_mobile = section.settings.background_image_mobile
+  assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .pl-hero {
+    min-height: {{ section.settings.section_height }}vh;
+  }
+  #shopify-section-{{ section.id }} .pl-hero-section {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .pl-hero::before {
+    opacity: {{ overlay_opacity }};
+  }
+  #shopify-section-{{ section.id }} .pl-hero-bg {
+    background-image: {% if bg_image %}url({{ bg_image | image_url: width: 1600 }}){% else %}none{% endif %};
+  }
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .pl-hero-bg {
+      background-image: {% if bg_image_mobile %}url({{ bg_image_mobile | image_url: width: 900 }}){% elsif bg_image %}url({{ bg_image | image_url: width: 900 }}){% else %}none{% endif %};
+    }
+  }
+{%- endstyle -%}
+
+<section
+  class="pl-section pl-hero-section color-{{ section.settings.color_scheme }} gradient"
+  id="shopify-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="purelane-hero"
+>
+  <div class="pl-hero" role="img" {% if bg_image.alt %}aria-label="{{ bg_image.alt | escape }}"{% else %}aria-hidden="true"{% endif %}>
+    <div class="pl-hero-bg">
+      {%- if bg_image != blank -%}
+        {{
+          bg_image
+          | image_url: width: 3000
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            sizes: '100vw',
+            widths: '750, 1100, 1500, 1780, 2000, 3000',
+            class: 'pl-hero-bg-img',
+            alt: ''
+        }}
+      {%- endif -%}
+    </div>
+
+    <div class="pl-hero-grid pl-wrap">
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="pl-hero-badges pl-glass" aria-label="{{ section.settings.badges_label | default: 'Product promises' | escape }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'badge' -%}
+              <li class="pl-hero-badge" {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != blank -%}
+                  {% render 'icon-purelane', icon: block.settings.icon, size: '2.2rem' %}
+                {%- endif -%}
+                <span>{{ block.settings.label }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <div class="pl-hero-copy">
+        <h1 class="pl-heading pl-hero-h1">{{ heading }}</h1>
+
+        {%- if subheading != blank -%}
+          <p class="pl-lede pl-hero-lede">{{ subheading }}</p>
+        {%- endif -%}
+
+        <div class="pl-hero-cta">
+          {%- if section.settings.primary_button_label != blank -%}
+            <a
+              href="{{ section.settings.primary_button_link | default: '#' }}"
+              class="pl-btn button"
+            >
+              {{ section.settings.primary_button_label }}
+              {% render 'icon-purelane', icon: 'arrow-right', size: '1.5rem' %}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.secondary_button_label != blank -%}
+            <a
+              href="{{ section.settings.secondary_button_link | default: '#' }}"
+              class="pl-btn button button--secondary"
+            >
+              {{ section.settings.secondary_button_label }}
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="pl-hero-badgestrip">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'badge' -%}
+                <li class="pl-glass">
+                  {%- if block.settings.icon != blank -%}
+                    {% render 'icon-purelane', icon: block.settings.icon, size: '1.8rem' %}
+                  {%- endif -%}
+                  {{ block.settings.label }}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane: Hero",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Clean that lasts</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Homecare that works on the toughest grime, made from plants."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image (desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background image (mobile)",
+      "info": "Optional. Falls back to the desktop image when empty."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "label": "Section height",
+      "min": 60,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "default": 90
+    },
+    {
+      "type": "text",
+      "id": "badges_label",
+      "label": "Badge rail accessible label",
+      "default": "Product promises",
+      "info": "Not visible on screen. Read by screen readers to describe the badge list."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Promise badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "check", "label": "Check" },
+            { "value": "box", "label": "Box" }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Plant powered"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Purelane: Hero",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "leaf", "label": "Plant powered" } },
+        { "type": "badge", "settings": { "icon": "shield", "label": "Safe for kids & pets" } },
+        { "type": "badge", "settings": { "icon": "sparkle", "label": "Zero harsh chemicals" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
